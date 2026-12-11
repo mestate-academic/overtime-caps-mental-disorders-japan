@@ -45,6 +45,7 @@ bash run_all.sh
 | 6b Small-cluster inference | `code/analyze7_inference.py` | `TableS3b_inference.csv` (industry-clustered SEs, wild cluster score bootstrap with Webb weights, placebo permutation analysis, collapsed two-period models; supplementary table S3 and the wild-bootstrap column of Table 2), `inference_summary.pkl`; seed 20261108 |
 | 6c Employees as denominator | `code/build_data6_employees.py`, `code/analyze8_employees_denominator.py` | `TableS3c_employees_denominator.csv` (main estimates with employees instead of employed persons in the offset; HC1 and wild cluster bootstrap), `TableS3c_nonemployee_share.csv`; rows appended to supplementary table S3 |
 | 7 Figures and tables S1–S4 | `code/make_figs_en.py` | `output/figures/*.png`, `TableS1–S4` |
+| 6d Revision analyses (December 2026) | `code/build_data7_maikin.py`, `code/analyze9_revision.py`, `code/build_online_resource.py` | `data/maikin_overtime_by_industry_fy.csv` (recorded overtime by industry, Monthly Labour Survey); `TableR1_revised_main.csv` (primary analysis FY2016–18 vs FY2019–22, secondary analysis, sensitivity analyses), `TableR2_first_stage.csv` (difference-in-differences for recorded overtime), `TableR3_mde.csv` (minimum detectable decline); `manuscript/OnlineResource1_IAOEH.md` |
 | 8 Word manuscript (optional) | `code/build_spec.py`, `node code/render_docx.js` | `manuscript/Manuscript_OEM_v8.docx`, `Supplementary_OEM_v6.docx` |
 
 The main estimates in Table 2 of the paper (experiment 1: IRR 1.07, robust 95% CI 0.92 to 1.24, wild cluster bootstrap 0.77 to 1.50; experiment 2: IRR 1.10, 0.93 to 1.30 and 0.93 to 1.50) are in `output/tables/TableS7_sensitivity.csv` ("Main") and `output/tables/TableS3b_inference.csv`.
@@ -85,6 +86,11 @@ See `CITATION.cff`. Please cite the paper once published; until then, cite this 
 - `data/`：厚生労働省「過労死等の労災補償状況」（各年度）、労働力調査、平成27年国勢調査から転記した集計統計（CSV）。個人データは含みません。各ファイルの列と出典は `data/DATA_DICTIONARY.md` を参照。
 - `code/`：データ構築（`build_data*.py`）、解析（`analyze2`〜`analyze6`、`build_events_2016.py`）、図（`make_figs_en.py`）、Word原稿の生成（`build_spec.py`、`render_docx.js`）。
 - `output/`：論文の表1・補足表S1〜S8と図1・2・S1・S2。
-- `manuscript/`：原稿（英語。OEM投稿版、補足資料、STROBEチェックリスト）。
+- `manuscript/`：原稿（英語）。現行版は `Manuscript_IAOEH_v10`（査読を受けて改訂：主解析を2019/2020年規制・FY2016–22に変更、所定外労働時間の解析を追加）。`Manuscript_OEM_v8` は旧版。
 
 再現は、リポジトリのルートで `pip install -r requirements.txt` の後に `bash run_all.sh` を実行してください。主要推定値（実験1 IRR 1.07、実験2 IRR 1.10）は `output/tables/TableS7_sensitivity.csv` の "Main" 行に出力されます。
+
+
+## Revision note (December 2026)
+
+The current manuscript is `manuscript/Manuscript_IAOEH_v10.md` (tables in `Tables_IAOEH_v10.docx`, supplementary material in `OnlineResource1_IAOEH`). After peer review, the primary analysis was restricted to the April 2019/2020 cap with construction and transport (not yet capped) as controls and a post-cap period ending in FY2022, before the September 2023 revision of the recognition criteria. The April 2024 cap, for which the controls were already capped, is a secondary, descriptive analysis. Recorded overtime hours were analysed with the same design. `manuscript/Manuscript_OEM_v8.*` is the earlier version and is kept for the record.

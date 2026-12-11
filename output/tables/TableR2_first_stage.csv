@@ -1,0 +1,5 @@
+Contrast,"Relative change in scheduled overtime in newly capped industries, %","95% CI, wild cluster bootstrap",p
+Exp 1 (FY2016-18 vs FY2019-22),-2.0,-21.3 to 22.0,0.75
+Exp 1 incl. FY2023,-0.8,-19.4 to 22.2,0.89
+Exp 1 excl. FY2020-21,1.1,-15.2 to 20.6,0.76
+Exp 2 (FY2021-23 vs FY2024-25),-8.8,-19.0 to 3.3,0.09

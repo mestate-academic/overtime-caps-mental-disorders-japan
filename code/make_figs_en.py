@@ -10,7 +10,7 @@ gmap={'一般業種(6業種)':'Non-exempted (6 industries)','猶予業種(建設
 
 # ---------- shared design elements ----------
 CT='#c55a11'; CC='#1f4e79'; CH='#8c8c8c'
-LAB={'Exempted (construction, transport)':'Construction & transport\n(capped Apr 2024)','Non-exempted (6 industries)':'6 comparison industries\n(capped Apr 2019/2020)','Health care and welfare':'Health care & welfare\n(physicians Apr 2024,\nothers Apr 2019/2020)'}
+LAB={'Exempted (construction, transport)':'Construction & transport\n(capped Apr 2024)','Non-exempted (6 industries)':'6 early-capped industries\n(capped Apr 2019/2020)','Health care and welfare':'Health care & welfare\n(physicians Apr 2024,\nothers Apr 2019/2020)'}
 COL2={'Exempted (construction, transport)':CT,'Non-exempted (6 industries)':CC,'Health care and welfare':CH}
 BANDS=[(2015.5,2018.5,'#f2f2f2','No cap'),(2018.5,2023.5,'#e3ecf5','6 industries capped\n(large firms Apr 2019,\nsmall & medium-sized\nfirms Apr 2020)'),(2023.5,2025.5,'#fbe5d6','All capped\n(construction\n& transport\nApr 2024)')]
 def bands(a,top=True,xmin=2015.5,xmax=2025.5):
@@ -24,7 +24,7 @@ def bands(a,top=True,xmin=2015.5,xmax=2025.5):
     a.set_xlim(xmin,xmax); a.set_xticks(list(yrs)); a.set_xticklabels([f"'{str(y)[2:]}" for y in yrs])
     a.set_xlabel('Fiscal year (April–March)')
 def exp_brackets(a,y):
-    for x0,x1,t,c in [(2016,2023,'Experiment 1 (2019–20 cap)',CC),(2021,2025,'Experiment 2 (2024 cap)',CT)]:
+    for x0,x1,t,c in [(2016,2023,'Primary comparison (2019–20 cap)',CC),(2021,2025,'Secondary comparison (2024 cap)',CT)]:
         pass
 
 # ---------- Figure 1: 10-year trends with the two experiments ----------
@@ -43,8 +43,8 @@ plt.tight_layout(w_pad=9); plt.subplots_adjust(right=0.87); plt.savefig('output/
 # ---------- Figure 2: one event study per natural experiment (reference = mean of own pre-cap period) ----------
 R=pd.read_csv(O+'t25_es_pooled.csv')
 fig,ax=plt.subplots(1,2,figsize=(10.5,4.8),sharey=True,gridspec_kw={'width_ratios':[8,6]})
-spec=[(1,CC,'A  Experiment 1: April 2019/2020 cap\n     6 industries (newly capped) vs\n     construction & transport (control)',(2015.6,2018.4),'Reference = mean of\nFY2016–18 (set to 1)'),
-      (2,CT,'B  Experiment 2: April 2024 cap\n     Construction & transport (newly capped)\n     vs 6 industries (control)',(2020.6,2023.4),'Reference = mean of\nFY2021–23 (set to 1)')]
+spec=[(1,CC,'A  Primary comparison: April 2019/2020 cap\n     6 industries (newly capped) vs\n     construction & transport (not yet capped)',(2015.6,2018.4),'Reference = mean of\nFY2016–18 (set to 1)'),
+      (2,CT,'B  Secondary comparison: April 2024 cap\n     Construction & transport (newly capped)\n     vs 6 industries (already capped)',(2020.6,2023.4),'Reference = mean of\nFY2021–23 (set to 1)')]
 for a,(k,c,title,(r0,r1),rlab),(xa,xb) in zip(ax,spec,[(2015.5,2023.5),(2019.5,2025.5)]):
     bands(a,xmin=xa,xmax=xb)
     a.axhline(1,color='k',lw=0.8)
@@ -59,7 +59,7 @@ for a,(k,c,title,(r0,r1),rlab),(xa,xb) in zip(ax,spec,[(2015.5,2023.5),(2019.5,2
 ax[0].set_ylabel('IRR relative to the pre-cap mean (= 1)\n<1 = decline in newly capped group')
 L2=matplotlib.lines.Line2D
 hl=[L2([],[],marker='o',ls='',color=CC,ms=5),L2([],[],marker='o',ls='',color=CT,ms=5),L2([],[],marker='s',ls='',mfc='white',mec='#7f7f7f',ms=5),L2([],[],color='#7f9fbf',ls=':')]
-ll=['Mental disorders (main outcome), experiment 1','Mental disorders (main outcome), experiment 2','Cerebro-cardiovascular disease (positive control for exposure)','April 2020: cap extended to small and medium-sized firms']
+ll=['Mental disorders (main outcome), primary comparison','Mental disorders (main outcome), secondary comparison','Cerebro-cardiovascular disease (positive control for exposure)','April 2020: cap extended to small and medium-sized firms']
 fig.legend(hl,ll,loc='lower center',ncol=2,frameon=False,fontsize=8.5)
 plt.tight_layout(w_pad=2,rect=(0,0.09,1,1)); plt.savefig('output/figures/Figure2.png',dpi=300); plt.close()
 

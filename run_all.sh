@@ -11,8 +11,10 @@ echo "5/7 main DiD, sensitivity, placebo, Table 1"; python3 code/analyze5_sensit
 echo "6/7 event studies";                      python3 code/analyze6_eventstudy_pooled.py >/dev/null
 echo "6b/7 small-cluster inference (about 2 minutes)"; python3 code/analyze7_inference.py >/dev/null 2>&1
 echo "6c/7 employees as denominator (sensitivity)"; python3 code/build_data6_employees.py >/dev/null; python3 code/analyze8_employees_denominator.py >/dev/null 2>&1
+echo "6d/7 revision analyses: primary window FY2016-22, recorded overtime, minimum detectable effect"; python3 code/build_data7_maikin.py >/dev/null; python3 code/analyze9_revision.py >/dev/null 2>&1
 echo "7/7 figures and tables S1-S4";           python3 code/make_figs_en.py >/dev/null
-echo "done: output/tables, output/figures"
+python3 code/build_online_resource.py
+echo "done: output/tables, output/figures, manuscript/OnlineResource1_IAOEH.md"
 if command -v node >/dev/null && [ "${BUILD_DOCX:-0}" = 1 ]; then
   echo "building Word manuscript"; python3 code/build_spec.py >/dev/null; node code/render_docx.js
 fi
