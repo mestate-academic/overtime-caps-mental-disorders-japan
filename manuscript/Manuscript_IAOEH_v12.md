@@ -6,8 +6,6 @@
 
 **Corresponding author:** Hironori Uematsu, MD, PhD, MPH; e-mail: office@mestate.jp; ORCID: 0009-0006-9927-7473
 
-**Author contributions** HU conceived and designed the study, collected and verified the data, performed the analyses and wrote the manuscript.
-
 ---
 
 ## Abstract
@@ -173,6 +171,10 @@ Following Japan's 2019–2020 overtime limits, we found no clear evidence of a r
 **Consent to participate / Consent to publish** Not applicable.
 
 **Data availability** All data are publicly available from the Ministry of Health, Labour and Welfare and the Statistics Bureau of Japan. The transcribed datasets and the analysis code are available at https://github.com/mestate-academic/overtime-caps-mental-disorders-japan.
+
+**Author contributions** The sole author (HU) conceived and designed the study, collected and verified the data, performed the analyses and wrote the manuscript.
+
+**Acknowledgements** Not applicable.
 
 ---
 
