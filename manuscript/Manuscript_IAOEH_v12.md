@@ -12,13 +12,13 @@
 
 ## Abstract
 
-**Objective** Japan introduced statutory overtime limits in 2019–2020, with deferred implementation for construction businesses and motor vehicle drivers. We examined whether the introduction of these limits was associated with a relative decline in approved workers' compensation claims for mental disorders.
+**Purpose** Japan introduced statutory overtime limits in 2019–2020, with deferred implementation for construction businesses and motor vehicle drivers. We examined whether the introduction of these limits was associated with a relative decline in approved workers' compensation claims for mental disorders.
 
 **Methods** We analysed national compensation statistics for fiscal years (FY) 2016–2025. The primary analysis compared six industries covered in 2019–2020 with construction and transport, where coverage was largely deferred. We used Poisson difference-in-differences models to compare FY2016–2018 with FY2019–2022, with wild cluster bootstrap confidence intervals. We also examined recorded overtime and conducted a descriptive analysis of the 2024 extension of the limits.
 
 **Results** Annual rates of approved claims increased from 7.1 to 8.5 per million employed persons in the six industries and from 12.3 to 12.4 in construction and transport (incidence rate ratio 1.19, 95% CI 0.90–1.63). The estimated relative change in average recorded overtime was −2.0% (95% CI −27.8 to 36.8). Before implementation, 17% of approved claims nationally were classified under two working-time events, although 37% involved an average of at least 80 h of overtime per month.
 
-**Conclusions** We found no clear evidence of a relative decline in approved claims following the 2019–2020 limits. Industry averages may obscure changes among workers with very long hours, and aggregate compensation statistics alone cannot establish whether the limits improved mental health.
+**Conclusion** We found no clear evidence of a relative decline in approved claims following the 2019–2020 limits. Industry averages may obscure changes among workers with very long hours, and aggregate compensation statistics alone cannot establish whether the limits improved mental health.
 
 **Keywords** Working hours · Overtime regulation · Workers' compensation · Mental disorders · Natural experiment · Japan
 
