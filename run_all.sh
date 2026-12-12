@@ -14,6 +14,7 @@ echo "6c/7 employees as denominator (sensitivity)"; python3 code/build_data6_emp
 echo "6d/7 current analyses (manuscript v11): primary FY2016-22, sensitivity analyses, recorded overtime, bootstrap event studies (about 1 minute)"; python3 code/build_data7_maikin.py >/dev/null; python3 code/analyze10_review2.py >/dev/null 2>&1
 echo "7/7 figures and tables S1-S4";           python3 code/make_figs_en.py >/dev/null
 python3 code/build_online_resource.py
+python3 code/render_tables_docx.py
 echo "done: output/tables, output/figures, manuscript/OnlineResource1_IAOEH.md"
 if command -v node >/dev/null && [ "${BUILD_DOCX:-0}" = 1 ]; then
   echo "building Word manuscript"; python3 code/build_spec.py >/dev/null; node code/render_docx.js

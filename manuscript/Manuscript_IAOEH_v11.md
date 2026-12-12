@@ -268,7 +268,7 @@ Yamauchi T, Sasaki T, Yoshikawa T et al (2018) Differences in work-related adver
 
 **Table 1** Employment and workers' compensation claims in the industries studied, by period
 
-| Industry | Employed^a^ | Filed 16–18 | Filed 19–22 | Appr. 16–18 | Appr. 19–22 | Appr. 23 | Appr. 24–25 | Rate^b^ 16–18 | Rate^b^ 19–22 | Rate^b^ 23 | Rate^b^ 24–25 | CCVD 16–18 | CCVD 19–22 |
+| Industry | Employed, million^a^ | Mental disorders: filed claims // 2016–18 | Mental disorders: filed claims // 2019–22 | Mental disorders: approved claims // 2016–18 | Mental disorders: approved claims // 2019–22 | Mental disorders: approved claims // 2023 | Mental disorders: approved claims // 2024–25 | Approved claims per million per year^b^ // 2016–18 | Approved claims per million per year^b^ // 2019–22 | Approved claims per million per year^b^ // 2023 | Approved claims per million per year^b^ // 2024–25 | CCVD: approved claims // 2016–18 | CCVD: approved claims // 2019–22 |
 |------------------------------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|
 | **Deferred-coverage industries (limits from April 2024)** | | | | | | | | | | | | | |
 | Construction | 4.83 | 351 | 462 | 150 | 174 | 82 | 179 | 10.0 | 8.9 | 17.0 | 18.7 | 49 | 91 |
@@ -285,7 +285,7 @@ Yamauchi T, Sasaki T, Yoshikawa T et al (2018) Differences in work-related adver
 | **Excluded from both groups** | | | | | | | | | | | | | |
 | Medical, health care and welfare^c^ | 9.10 | 935 | 2115 | 232 | 532 | 219 | 562 | 9.4 | 15.1 | 24.1 | 30.1 | 18 | 33 |
 
-FY, fiscal year (April to March). Columns show four periods: 16–18, FY2016–2018 (pre-implementation period of the primary analysis); 19–22, FY2019–2022 (post-implementation period of the primary analysis); 23, FY2023 (the year in which the recognition criteria for mental disorders were revised); 24–25, FY2024–2025 (after the limits of April 2024). Filed, number of claims filed for mental disorders; Appr., number of claims approved for mental disorders; CCVD, number of claims approved for cerebrovascular and cardiovascular diseases. ^a^ Employed persons in millions, annual average in 2023 (Labour Force Survey). ^b^ Approved claims for mental disorders per million employed persons per year. ^c^ Physicians were covered from April 2024 and other workers from April 2019/2020.
+CCVD, cerebrovascular and cardiovascular diseases. Periods are fiscal years (April to March): 2016–18 and 2019–22 are the pre-implementation and post-implementation periods of the primary analysis; the recognition criteria for mental disorders were revised in fiscal year 2023; 2024–25 follows the limits of April 2024. ^a^ Employed persons, annual average in 2023 (Labour Force Survey). ^b^ Approved claims for mental disorders per million employed persons per year. ^c^ Physicians were covered from April 2024 and other workers from April 2019/2020.
 
 **Table 2** Difference-in-differences estimates for compensated disorders and recorded overtime
 
@@ -308,7 +308,7 @@ IRR, incidence rate ratio; CI, confidence interval; CCVD, cerebrovascular and ca
 
 **Table 3** Approved claims for mental disorders in Japan by precipitating event, FY2016–2025
 
-| Precipitating event | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2016, % | 2025, % |
+| Precipitating event | Number of approved claims, by fiscal year // 2016 | Number of approved claims, by fiscal year // 2017 | Number of approved claims, by fiscal year // 2018 | Number of approved claims, by fiscal year // 2019 | Number of approved claims, by fiscal year // 2020 | Number of approved claims, by fiscal year // 2021 | Number of approved claims, by fiscal year // 2022 | Number of approved claims, by fiscal year // 2023 | Number of approved claims, by fiscal year // 2024 | Number of approved claims, by fiscal year // 2025 | Share of total, % // 2016 | Share of total, % // 2025 |
 |------------------------------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|
 | Harassment | 103 | 123 | 102 | 121 | 214 | 246 | 286 | 371 | 481 | 538 | 21 | 50 |
 |   By supervisors (power harassment)^a^ | – | – | – | – | 99 | 125 | 147 | 157 | 224 | 222 | | |
@@ -323,7 +323,7 @@ IRR, incidence rate ratio; CI, confidence interval; CCVD, cerebrovascular and ca
 | Total | 498 | 506 | 465 | 509 | 608 | 629 | 710 | 883 | 1056 | 1082 | 100 | 100 |
 | Average overtime ≥80 h per month^e^ | 181 | 184 | 177 | | | | | | | | 36 | |
 
-Columns are fiscal years (April to March); the last two columns show the share of all approved claims in FY2016 and FY2025. ^a^ Listed as a separate event in the criteria applied from June 2020; previously included in bullying or violence. ^b^ Until May 2020, "severe harassment, bullying or violence", including by supervisors. ^c^ Listed as a precipitating event from September 2023. ^d^ Overtime of 80 h or more in a month, or continuous work for 2 weeks or more. ^e^ From a separate tabulation of the same approved claims by average monthly overtime during the assessment period, shown for the pre-implementation years; this row overlaps with the event categories above. Categories are not fully comparable before and after the revisions of the recognition criteria in 2020 and 2023.
+Fiscal years run from April to March. ^a^ Listed as a separate event in the criteria applied from June 2020; previously included in bullying or violence. ^b^ Until May 2020, "severe harassment, bullying or violence", including by supervisors. ^c^ Listed as a precipitating event from September 2023. ^d^ Overtime of 80 h or more in a month, or continuous work for 2 weeks or more. ^e^ From a separate tabulation of the same approved claims by average monthly overtime during the assessment period, shown for the pre-implementation years; this row overlaps with the event categories above. Categories are not fully comparable before and after the revisions of the recognition criteria in 2020 and 2023.
 
 ## Figure captions
 

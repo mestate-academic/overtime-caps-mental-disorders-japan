@@ -7,20 +7,27 @@ EN={'建設業':'Construction','運輸業郵便業':'Transport and postal servic
 md=lambda df: df.astype(str).to_markdown(index=False,disable_numparse=True)
 # ---- Table 1 (manuscript)
 t=pd.read_csv(S+'Table1_v11.csv').set_index('unit')
-cols=[('emp23','Employed^a^','{:.2f}')]+[(f'filed {k}',f'Filed {k}','{:.0f}') for k in ['16–18','19–22']]+[(f'appr {k}',f'Appr. {k}','{:.0f}') for k in ['16–18','19–22','23','24–25']]+[(f'rate {k}',f'Rate^b^ {k}','{:.1f}') for k in ['16–18','19–22','23','24–25']]+[(f'ccvd {k}',f'CCVD {k}','{:.0f}') for k in ['16–18','19–22']]
+FYL={'16–18':'2016–18','19–22':'2019–22','23':'2023','24–25':'2024–25'}
+cols=[('emp23','Employed, million^a^','{:.2f}')]+[(f'filed {k}','Mental disorders: filed claims // '+FYL[k],'{:.0f}') for k in ['16–18','19–22']]+[(f'appr {k}','Mental disorders: approved claims // '+FYL[k],'{:.0f}') for k in ['16–18','19–22','23','24–25']]+[(f'rate {k}','Approved claims per million per year^b^ // '+FYL[k],'{:.1f}') for k in ['16–18','19–22','23','24–25']]+[(f'ccvd {k}','CCVD: approved claims // '+FYL[k],'{:.0f}') for k in ['16–18','19–22']]
 row=lambda u: '| '+EN[u]+' | '+' | '.join(f.format(t.loc[u,c]) for c,_,f in cols)+' |'
 hdr='| Industry | '+' | '.join(h for _,h,_ in cols)+' |'; sep='|'+'-'*30+'|'+('-'*7+'|')*len(cols); blank=' |'*len(cols)
 L=[hdr,sep,'| **Deferred-coverage industries (limits from April 2024)** |'+blank]+[row(u) for u in ['建設業','運輸業郵便業','late subtotal']]+['| **Early-coverage industries (limits from April 2019/2020)** |'+blank]+[row(u) for u in ['製造業','卸売小売業','金融保険業','教育学習支援業','情報通信業','宿泊飲食','early subtotal']]+['| **Excluded from both groups** |'+blank,row('医療福祉')]
 open('manuscript/Table1_v11.md','w').write('\n'.join(L))
 # ---- Online Resource 1
 out=['# Online Resource 1','','**Article:** Statutory overtime limits and compensated work-related mental disorders in Japan: a difference-in-differences study, 2016–2025','','**Journal:** International Archives of Occupational and Environmental Health','','**Author:** Hironori Uematsu, Uematsu Occupational Physician\'s Office, Mestate LLC, Kyoto, Japan; office@mestate.jp','']
-s1=pd.read_csv(S+'TableS1.csv').drop(columns=['Sum of 47 prefectures (approvals)'])
-s1.columns=['FY','Mental disorders, approved: published national total','Mental disorders, approved: sum of industries','Mental disorders, filed: sum of industries','Mental disorders, filed: published national total','CCVD, filed: sum of industries / published','CCVD, approved: sum of industries / published','Match']
+s0=pd.read_csv(S+'TableS1.csv',dtype=str)
+sp=lambda c,k: s0[c].str.split(' / ').str[k]
+s1=pd.DataFrame({'Fiscal year':s0['FY'],
+ 'Mental disorders, approved claims // Published total':s0['Published national approvals'],'Mental disorders, approved claims // Sum of industries':s0['Sum of industries (approvals)'],
+ 'Mental disorders, filed claims // Published total':s0['Published national claims'],'Mental disorders, filed claims // Sum of industries':s0['Sum of industries (claims)'],
+ 'CCVD, approved claims // Published total':sp('CVD approvals: sum of industries / published',1),'CCVD, approved claims // Sum of industries':sp('CVD approvals: sum of industries / published',0),
+ 'CCVD, filed claims // Published total':sp('CVD claims: sum of industries / published',1),'CCVD, filed claims // Sum of industries':sp('CVD claims: sum of industries / published',0),
+ 'Totals agree':s0['Match']})
 out+=['**Table S1** Checks of the transcribed counts by industry against the published national totals','',md(s1),'','FY, fiscal year; CCVD, cerebrovascular and cardiovascular diseases. Sums include industries not analysed in the study.','']
 e=pd.read_csv(O+'t26_es_bootstrap.csv'); e['v']=e.apply(lambda r:f'{r.IRR:.2f} ({r.lo:.2f}–{r.hi:.2f})',axis=1)
 lab={'approvals':'Mental disorders, approved','claims':'Mental disorders, filed','cvd_approvals':'CCVD, approved'}
 for x,name in [(1,'primary analysis (six early-coverage industries vs construction and transport; reference, mean of FY2016–2018)'),(2,'secondary analysis (construction and transport vs six early-coverage industries; reference, mean of FY2021–2023)')]:
-    q=e[e.exp==x].pivot(index='fy',columns='outcome',values='v')[list(lab)].rename(columns=lab).reset_index().rename(columns={'fy':'FY'})
+    q=e[e.exp==x].pivot(index='fy',columns='outcome',values='v')[list(lab)].rename(columns=lab).reset_index().rename(columns={'fy':'Fiscal year'})
     out+=[f'**Table S2{"ab"[x-1]}** Event-study estimates, {name}','',md(q),'']
 out+=['Values are ratios of the rates in the two groups relative to the geometric mean of the ratio in the reference period, with 95% confidence intervals from the wild cluster bootstrap (industries as clusters, 9999 replications, test inversion). In Table S2a, FY2023 was not part of the primary analysis.','']
 r=pd.read_csv(S+'TableR1_revised_main.csv',dtype={'estimate':str,'p':str}); r3=r[r.table=='S3'][['analysis','estimate','ci','p']].copy(); r3.columns=['Analysis','IRR','95% CI','p']
