@@ -139,8 +139,8 @@ def render(md_path, out_path, title=None, skip_heading=None):
 
 if __name__ == '__main__':
     import subprocess
-    s = open('manuscript/Manuscript_IAOEH_v11.md', encoding='utf-8').read()
+    s = open('manuscript/Manuscript_IAOEH_v12.md', encoding='utf-8').read()
     tables = s.split('## Tables\n', 1)[1].split('## Figure captions', 1)[0]
     open('/tmp/_tables.md', 'w', encoding='utf-8').write(tables)
-    render('/tmp/_tables.md', 'manuscript/Tables_IAOEH_v11.docx')
+    render('/tmp/_tables.md', 'manuscript/Tables_IAOEH_v12.docx')
     render('manuscript/OnlineResource1_IAOEH.md', 'manuscript/OnlineResource1_IAOEH.docx')

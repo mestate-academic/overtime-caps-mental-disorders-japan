@@ -113,4 +113,4 @@ Linear models of the logarithm of the overtime index with indicator variables fo
 
 ![](../output/figures/FigureS2_long_preperiod.png)
 
-**Fig. S2** Ratio of the rates of approved claims for mental disorders in the six early-coverage industries to those in construction and transport, FY2011–2022, relative to the mean of FY2016–2018 (point estimates from a Poisson model with indicator variables for industries and fiscal years). The shaded area indicates fiscal years after the limits of April 2019/2020
+**Fig. S2** Ratio of the rates of approved claims for mental disorders in the six early-coverage industries to those in construction and transport, FY2011–2022, relative to the mean of FY2016–2018 (point estimates from a Poisson model with indicator variables for industries and fiscal years). The shaded area indicates fiscal years after the limits of 2019–2020

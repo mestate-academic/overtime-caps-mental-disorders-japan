@@ -10,7 +10,7 @@ gmap={'一般業種(6業種)':'Non-exempted (6 industries)','猶予業種(建設
 
 # ---------- shared design elements ----------
 CT='#c55a11'; CC='#1f4e79'; CH='#8c8c8c'
-LAB={'Exempted (construction, transport)':'Construction & transport\n(deferred coverage,\nfrom Apr 2024)','Non-exempted (6 industries)':'6 early-coverage industries\n(from Apr 2019/2020)','Health care and welfare':'Health care & welfare\n(physicians Apr 2024,\nothers Apr 2019/2020)'}
+LAB={'Exempted (construction, transport)':'Construction & transport\n(deferred coverage,\nfrom Apr 2024)','Non-exempted (6 industries)':'6 early-coverage industries\n(limits from 2019–2020)','Health care and welfare':'Health care & welfare\n(physicians Apr 2024,\nothers 2019–2020)'}
 COL2={'Exempted (construction, transport)':CT,'Non-exempted (6 industries)':CC,'Health care and welfare':CH}
 BANDS=[(2015.5,2018.5,'#f2f2f2','No limit'),(2018.5,2023.5,'#e3ecf5','Limits in 6 industries\n(large firms Apr 2019,\nsmaller firms Apr 2020)'),(2023.5,2025.5,'#fbe5d6','Limits in\nall industries\n(Apr 2024)')]
 def bands(a,top=True,xmin=2015.5,xmax=2025.5):
@@ -43,7 +43,7 @@ plt.tight_layout(w_pad=9); plt.subplots_adjust(right=0.87); plt.savefig('output/
 # ---------- Figure 2: one event study per natural experiment (reference = mean of own pre-cap period) ----------
 R=pd.read_csv(O+'t26_es_bootstrap.csv')   # wild cluster bootstrap CIs (analyze10_review2.py)
 fig,ax=plt.subplots(1,2,figsize=(10.5,4.8),sharey=True,gridspec_kw={'width_ratios':[8,6]})
-spec=[(1,CC,'a  Primary analysis: limits of April 2019/2020\n     6 early-coverage industries vs\n     construction & transport (deferred coverage)',(2015.6,2018.4),'Reference: mean of\nFY2016–18 (= 1)'),
+spec=[(1,CC,'a  Primary analysis: the 2019–2020 limits\n     6 early-coverage industries vs\n     construction & transport (deferred coverage)',(2015.6,2018.4),'Reference: mean of\nFY2016–18 (= 1)'),
       (2,CT,'b  Secondary analysis: limits of April 2024\n     Construction & transport vs\n     6 industries (already covered)',(2020.6,2023.4),'Reference: mean of\nFY2021–23 (= 1)')]
 for a,(k,c,title,(r0,r1),rlab),(xa,xb) in zip(ax,spec,[(2015.5,2023.5),(2019.5,2025.5)]):
     bands(a,xmin=xa,xmax=xb)
@@ -82,7 +82,7 @@ fig,a=plt.subplots(figsize=(7.2,3.6))
 a.axvspan(2018.5,2022.5,color='#e3ecf5',lw=0,zorder=0); a.axhline(1,color='k',lw=0.8)
 a.plot(lp.fy,lp.ratio,'o-',color=CC,ms=5,lw=1.6)
 a.plot([2015.6,2018.4],[0.72,0.72],color='#333333',lw=2.5,solid_capstyle='butt'); a.text(2017,0.74,'Reference: mean of FY2016–18 (= 1)',ha='center',va='bottom',fontsize=7.5,color='#333333')
-a.text(2020.5,1.66,'After the limits of\nApril 2019/2020',ha='center',va='top',fontsize=7.5,fontweight='bold',color='#404040')
+a.text(2020.5,1.66,'After the\n2019–2020 limits',ha='center',va='top',fontsize=7.5,fontweight='bold',color='#404040')
 a.set_yscale('log'); a.set_ylim(0.68,1.75); a.set_yticks([0.7,1,1.4]); a.get_yaxis().set_major_formatter(matplotlib.ticker.ScalarFormatter()); a.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
 a.set_xticks(list(lp.fy)); a.set_xticklabels([f"'{str(int(y))[2:]}" for y in lp.fy]); a.set_xlabel('Fiscal year (April–March)')
 a.set_ylabel('Rate ratio, 6 early-coverage industries vs\nconstruction & transport (reference = 1)')

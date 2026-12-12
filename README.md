@@ -4,7 +4,7 @@ Data and code for the manuscript by Hironori Uematsu (Uematsu Occupational Physi
 
 Repository: https://github.com/mestate-academic/overtime-caps-mental-disorders-japan
 
-Status: manuscript in preparation (current version: `manuscript/Manuscript_IAOEH_v11`). The repository also keeps an earlier version of the manuscript and its analyses (`Manuscript_OEM_v8`), which used a different primary comparison period; see the revision notes at the end of this file.
+Status: manuscript in preparation (current version: `manuscript/Manuscript_IAOEH_v12`). The repository also keeps an earlier version of the manuscript and its analyses (`Manuscript_OEM_v8`), which used a different primary comparison period; see the revision notes at the end of this file.
 
 > Note: `code/build_spec.py` and `code/render_docx.js` assemble the Word manuscript from the outputs; they are needed only for `BUILD_DOCX=1`.
 
@@ -87,11 +87,11 @@ See `CITATION.cff`. Please cite the paper once published; until then, cite this 
 - `data/`：厚生労働省「過労死等の労災補償状況」（各年度）、労働力調査、平成27年国勢調査から転記した集計統計（CSV）。個人データは含みません。各ファイルの列と出典は `data/DATA_DICTIONARY.md` を参照。
 - `code/`：データ構築（`build_data*.py`）、解析（`analyze2`〜`analyze6`、`build_events_2016.py`）、図（`make_figs_en.py`）、Word原稿の生成（`build_spec.py`、`render_docx.js`）。
 - `output/`：論文の表1・補足表S1〜S8と図1・2・S1・S2。
-- `manuscript/`：原稿（英語）。現行版は `Manuscript_IAOEH_v11`（査読を受けて改訂：主解析を2019/2020年規制・FY2016–22に変更、所定外労働時間の解析を追加）。`Manuscript_OEM_v8` は旧版。
+- `manuscript/`：原稿（英語）。現行版は `Manuscript_IAOEH_v12`（査読を受けて改訂：主解析を2019/2020年規制・FY2016–22に変更、所定外労働時間の解析を追加）。`Manuscript_OEM_v8` は旧版。
 
 再現は、リポジトリのルートで `pip install -r requirements.txt` の後に `bash run_all.sh` を実行してください。主要推定値（実験1 IRR 1.07、実験2 IRR 1.10）は `output/tables/TableS7_sensitivity.csv` の "Main" 行に出力されます。
 
 
 ## Revision note (December 2026)
 
-The current manuscript is `manuscript/Manuscript_IAOEH_v11.md` (tables in `Tables_IAOEH_v11.docx`, supplementary material in `ESM_1.pdf`). Confidence intervals are obtained by inverting the wild cluster bootstrap test over a range that is widened until both ends are rejected; an earlier grid for recorded overtime (v10) had stopped inside the acceptance region and gave intervals that were too narrow. After peer review, the primary analysis was restricted to the April 2019/2020 cap with construction and transport (not yet capped) as controls and a post-cap period ending in FY2022, before the September 2023 revision of the recognition criteria. The April 2024 cap, for which the controls were already capped, is a secondary, descriptive analysis. Recorded overtime hours were analysed with the same design. `manuscript/Manuscript_OEM_v8.*` is the earlier version and is kept for the record.
+The current manuscript is `manuscript/Manuscript_IAOEH_v12.md` (tables in `Tables_IAOEH_v12.docx`, supplementary material in `ESM_1.pdf`). Confidence intervals are obtained by inverting the wild cluster bootstrap test over a range that is widened until both ends are rejected; an earlier grid for recorded overtime (v10) had stopped inside the acceptance region and gave intervals that were too narrow. After peer review, the primary analysis was restricted to the April 2019/2020 cap with construction and transport (not yet capped) as controls and a post-cap period ending in FY2022, before the September 2023 revision of the recognition criteria. The April 2024 cap, for which the controls were already capped, is a secondary, descriptive analysis. Recorded overtime hours were analysed with the same design. `manuscript/Manuscript_OEM_v8.*` is the earlier version and is kept for the record.
