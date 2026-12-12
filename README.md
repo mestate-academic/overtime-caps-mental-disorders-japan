@@ -1,10 +1,10 @@
-# Statutory overtime caps and compensated mental disorders in Japan: two natural experiments in 10 years of national data, 2016–2025
+# Statutory overtime limits and compensated work-related mental disorders in Japan: a difference-in-differences study, 2016–2025
 
 Data and code for the manuscript by Hironori Uematsu (Uematsu Occupational Physician's Office / Mestate LLC, Kyoto, Japan). Correspondence: office@mestate.jp.
 
 Repository: https://github.com/mestate-academic/overtime-caps-mental-disorders-japan
 
-Journal: submitted to *Occupational and Environmental Medicine* (under review).
+Status: manuscript in preparation (current version: `manuscript/Manuscript_IAOEH_v11`). The repository also keeps an earlier version of the manuscript and its analyses (`Manuscript_OEM_v8`), which used a different primary comparison period; see the revision notes at the end of this file.
 
 > Note: `code/build_spec.py` and `code/render_docx.js` assemble the Word manuscript from the outputs; they are needed only for `BUILD_DOCX=1`.
 
@@ -45,14 +45,15 @@ bash run_all.sh
 | 6b Small-cluster inference | `code/analyze7_inference.py` | `TableS3b_inference.csv` (industry-clustered SEs, wild cluster score bootstrap with Webb weights, placebo permutation analysis, collapsed two-period models; supplementary table S3 and the wild-bootstrap column of Table 2), `inference_summary.pkl`; seed 20261108 |
 | 6c Employees as denominator | `code/build_data6_employees.py`, `code/analyze8_employees_denominator.py` | `TableS3c_employees_denominator.csv` (main estimates with employees instead of employed persons in the offset; HC1 and wild cluster bootstrap), `TableS3c_nonemployee_share.csv`; rows appended to supplementary table S3 |
 | 7 Figures and tables S1–S4 | `code/make_figs_en.py` | `output/figures/*.png`, `TableS1–S4` |
-| 6d Revision analyses (December 2026) | `code/build_data7_maikin.py`, `code/analyze9_revision.py`, `code/build_online_resource.py` | `data/maikin_overtime_by_industry_fy.csv` (recorded overtime by industry, Monthly Labour Survey); `TableR1_revised_main.csv` (primary analysis FY2016–18 vs FY2019–22, secondary analysis, sensitivity analyses), `TableR2_first_stage.csv` (difference-in-differences for recorded overtime), `TableR3_mde.csv` (minimum detectable decline); `manuscript/OnlineResource1_IAOEH.md` |
+| 6d Current analyses (manuscript v11, December 2026) | `code/build_data7_maikin.py`, `code/analyze10_review2.py`, `code/build_online_resource.py` | `data/maikin_overtime_by_industry_fy.csv` (recorded overtime by industry, Monthly Labour Survey); `TableR1_revised_main.csv` (primary analysis FY2016–18 vs FY2019–22, secondary analysis, sensitivity analyses), `TableR2_first_stage.csv` (difference-in-differences for recorded overtime), `Table1_v11.csv`; event studies with wild cluster bootstrap intervals (`output/intermediate/t26_es_bootstrap.csv`); `manuscript/OnlineResource1_IAOEH.md` (Tables S1–S6, Figs S1–S2; `ESM_1.pdf`) |
 | 8 Word manuscript (optional) | `code/build_spec.py`, `node code/render_docx.js` | `manuscript/Manuscript_OEM_v8.docx`, `Supplementary_OEM_v6.docx` |
 
 The main estimates in Table 2 of the paper (experiment 1: IRR 1.07, robust 95% CI 0.92 to 1.24, wild cluster bootstrap 0.77 to 1.50; experiment 2: IRR 1.10, 0.93 to 1.30 and 0.93 to 1.50) are in `output/tables/TableS7_sensitivity.csv` ("Main") and `output/tables/TableS3b_inference.csv`.
 
 ## Analysis in brief
 
-- **Design.** Two natural experiments created by Japan's two-step overtime caps (Work Style Reform Act, Act No. 71 of 2018): experiment 1, six industries capped from April 2019 (large firms) / April 2020 (small and medium-sized firms) vs construction and transport (exempt), FY2016–2018 vs FY2019–2023; experiment 2, construction and transport capped from April 2024 vs the six industries, FY2021–2023 vs FY2024–2025.
+- **Design (current version).** Primary analysis: six industries subject to the limits from April 2019/2020 vs construction and transport (deferred coverage), FY2016–2018 vs FY2019–2022. Secondary, descriptive analysis: construction and transport (limits from April 2024) vs the six industries, FY2021–2023 vs FY2024–2025.
+- **Design (earlier version, superseded).** Two natural experiments created by Japan's two-step overtime caps (Work Style Reform Act, Act No. 71 of 2018): experiment 1, six industries capped from April 2019 (large firms) / April 2020 (small and medium-sized firms) vs construction and transport (exempt), FY2016–2018 vs FY2019–2023; experiment 2, construction and transport capped from April 2024 vs the six industries, FY2021–2023 vs FY2024–2025.
 - **Model.** Poisson regression of annual counts with industry and fiscal-year fixed effects, an interaction between the newly capped group and the post-cap period, log employed persons as offset, HC1 standard errors; with eight industries per experiment, inference is also reported with industry-clustered SEs, a wild cluster score bootstrap, placebo permutation analysis and collapsed two-period models. The IRR is the ratio of the after/before rate ratio in the newly capped group to that in the control group. Event studies are referenced to the log-scale mean of each experiment's pre-cap period.
 - **Outcomes.** Approved claims (primary) and claims for work-related mental disorders; approvals and claims for cerebro-cardiovascular disease as a positive control for exposure.
 - **Additional analyses.** Permutation (placebo) test over all 28 pairs of the eight industries; prefecture panel (47 prefectures, FY2021–2025) using the 2015 share of employment in construction and transport as exposure intensity; approvals by precipitating event.
@@ -93,4 +94,4 @@ See `CITATION.cff`. Please cite the paper once published; until then, cite this 
 
 ## Revision note (December 2026)
 
-The current manuscript is `manuscript/Manuscript_IAOEH_v10.md` (tables in `Tables_IAOEH_v10.docx`, supplementary material in `OnlineResource1_IAOEH`). After peer review, the primary analysis was restricted to the April 2019/2020 cap with construction and transport (not yet capped) as controls and a post-cap period ending in FY2022, before the September 2023 revision of the recognition criteria. The April 2024 cap, for which the controls were already capped, is a secondary, descriptive analysis. Recorded overtime hours were analysed with the same design. `manuscript/Manuscript_OEM_v8.*` is the earlier version and is kept for the record.
+The current manuscript is `manuscript/Manuscript_IAOEH_v11.md` (tables in `Tables_IAOEH_v11.docx`, supplementary material in `ESM_1.pdf`). Confidence intervals are obtained by inverting the wild cluster bootstrap test over a range that is widened until both ends are rejected; an earlier grid for recorded overtime (v10) had stopped inside the acceptance region and gave intervals that were too narrow. After peer review, the primary analysis was restricted to the April 2019/2020 cap with construction and transport (not yet capped) as controls and a post-cap period ending in FY2022, before the September 2023 revision of the recognition criteria. The April 2024 cap, for which the controls were already capped, is a secondary, descriptive analysis. Recorded overtime hours were analysed with the same design. `manuscript/Manuscript_OEM_v8.*` is the earlier version and is kept for the record.

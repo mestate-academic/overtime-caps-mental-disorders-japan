@@ -10,9 +10,9 @@ gmap={'一般業種(6業種)':'Non-exempted (6 industries)','猶予業種(建設
 
 # ---------- shared design elements ----------
 CT='#c55a11'; CC='#1f4e79'; CH='#8c8c8c'
-LAB={'Exempted (construction, transport)':'Construction & transport\n(capped Apr 2024)','Non-exempted (6 industries)':'6 early-capped industries\n(capped Apr 2019/2020)','Health care and welfare':'Health care & welfare\n(physicians Apr 2024,\nothers Apr 2019/2020)'}
+LAB={'Exempted (construction, transport)':'Construction & transport\n(deferred coverage,\nfrom Apr 2024)','Non-exempted (6 industries)':'6 early-coverage industries\n(from Apr 2019/2020)','Health care and welfare':'Health care & welfare\n(physicians Apr 2024,\nothers Apr 2019/2020)'}
 COL2={'Exempted (construction, transport)':CT,'Non-exempted (6 industries)':CC,'Health care and welfare':CH}
-BANDS=[(2015.5,2018.5,'#f2f2f2','No cap'),(2018.5,2023.5,'#e3ecf5','6 industries capped\n(large firms Apr 2019,\nsmall & medium-sized\nfirms Apr 2020)'),(2023.5,2025.5,'#fbe5d6','All capped\n(construction\n& transport\nApr 2024)')]
+BANDS=[(2015.5,2018.5,'#f2f2f2','No limit'),(2018.5,2023.5,'#e3ecf5','Limits in 6 industries\n(large firms Apr 2019,\nsmaller firms Apr 2020)'),(2023.5,2025.5,'#fbe5d6','Limits in\nall industries\n(Apr 2024)')]
 def bands(a,top=True,xmin=2015.5,xmax=2025.5):
     for x0,x1,c,t in BANDS:
         x0,x1=max(x0,xmin),min(x1,xmax)
@@ -30,7 +30,7 @@ def exp_brackets(a,y):
 # ---------- Figure 1: 10-year trends with the two experiments ----------
 g=pd.read_csv(O+'t7_group_rates.csv'); g=g[g.fy>=2016]; g['grp']=g.group.map(gmap)
 fig,ax=plt.subplots(1,2,figsize=(12,4.8))
-for i,(col,title) in enumerate([('rate','A  Approved claims'),('crate','B  Claims filed')]):
+for i,(col,title) in enumerate([('rate','a  Approved claims'),('crate','b  Filed claims')]):
     a=ax[i]; bands(a)
     for k in ['Health care and welfare','Exempted (construction, transport)','Non-exempted (6 industries)']:
         s=g[g.grp==k]; ls='--' if k.startswith('Health') else '-'
@@ -38,30 +38,56 @@ for i,(col,title) in enumerate([('rate','A  Approved claims'),('crate','B  Claim
         a.annotate(LAB[k],(s.fy.iloc[-1],s[col].iloc[-1]),xytext=(6,-12 if k.startswith('Health') else 0),textcoords='offset points',va='center',fontsize=7.5,color=COL2[k],fontweight='bold',annotation_clip=False)
     a.set_title(title,loc='left',fontweight='bold',pad=52); a.set_ylabel('Per million employed persons')
     a.set_ylim(bottom=0)
-plt.tight_layout(w_pad=9); plt.subplots_adjust(right=0.87); plt.savefig('output/figures/Figure1.png',dpi=300); plt.close()
+plt.tight_layout(w_pad=9); plt.subplots_adjust(right=0.87); plt.savefig('output/figures/Figure1.png',dpi=600); plt.close()
 
 # ---------- Figure 2: one event study per natural experiment (reference = mean of own pre-cap period) ----------
-R=pd.read_csv(O+'t25_es_pooled.csv')
+R=pd.read_csv(O+'t26_es_bootstrap.csv')   # wild cluster bootstrap CIs (analyze10_review2.py)
 fig,ax=plt.subplots(1,2,figsize=(10.5,4.8),sharey=True,gridspec_kw={'width_ratios':[8,6]})
-spec=[(1,CC,'A  Primary comparison: April 2019/2020 cap\n     6 industries (newly capped) vs\n     construction & transport (not yet capped)',(2015.6,2018.4),'Reference = mean of\nFY2016–18 (set to 1)'),
-      (2,CT,'B  Secondary comparison: April 2024 cap\n     Construction & transport (newly capped)\n     vs 6 industries (already capped)',(2020.6,2023.4),'Reference = mean of\nFY2021–23 (set to 1)')]
+spec=[(1,CC,'a  Primary analysis: limits of April 2019/2020\n     6 early-coverage industries vs\n     construction & transport (deferred coverage)',(2015.6,2018.4),'Reference: mean of\nFY2016–18 (= 1)'),
+      (2,CT,'b  Secondary analysis: limits of April 2024\n     Construction & transport vs\n     6 industries (already covered)',(2020.6,2023.4),'Reference: mean of\nFY2021–23 (= 1)')]
 for a,(k,c,title,(r0,r1),rlab),(xa,xb) in zip(ax,spec,[(2015.5,2023.5),(2019.5,2025.5)]):
     bands(a,xmin=xa,xmax=xb)
     a.axhline(1,color='k',lw=0.8)
-    for out,dx,mk,fc,lab in [('approvals',-0.13,'o',c,'Mental disorders (main outcome)'),('cvd_approvals',0.13,'s','white','Cerebro-cardiovascular disease (positive control for exposure)')]:
+    for out,dx,mk,fc,lab in [('approvals',-0.13,'o',c,'Mental disorders (main outcome)'),('cvd_approvals',0.13,'s','white','Cerebrovascular and cardiovascular diseases (comparison outcome)')]:
         q=R[(R.exp==k)&(R.outcome==out)]
         col=c if out=='approvals' else '#7f7f7f'
         a.errorbar(q.fy+dx,q.IRR,yerr=[q.IRR-q.lo,q.hi-q.IRR],fmt=mk,ms=5,mfc=fc,mec=col,capsize=2.5,lw=1.4,color=col,label=lab)
-    a.plot([r0,r1],[0.47,0.47],color='#333333',lw=2.5,solid_capstyle='butt')
-    a.text((r0+r1)/2,0.49,rlab,ha='center',va='bottom',fontsize=7.5,color='#333333')
-    a.set_yscale('log'); a.set_ylim(0.44,2.0); a.set_yticks([0.5,0.7,1,1.4,2]); a.get_yaxis().set_major_formatter(matplotlib.ticker.ScalarFormatter()); a.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    a.plot([r0,r1],[0.165,0.165],color='#333333',lw=2.5,solid_capstyle='butt')
+    a.text((r0+r1)/2,0.175,rlab,ha='center',va='bottom',fontsize=7.5,color='#333333')
+    a.set_yscale('log'); a.set_ylim(0.15,2.6); a.set_yticks([0.2,0.5,1,2]); a.get_yaxis().set_major_formatter(matplotlib.ticker.ScalarFormatter()); a.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     a.set_title(title,loc='left',fontweight='bold',pad=52,fontsize=9.5)
-ax[0].set_ylabel('IRR relative to the pre-cap mean (= 1)\n<1 = decline in newly capped group')
+ax[0].set_ylabel('Rate ratio relative to the\npre-implementation mean (= 1)')
 L2=matplotlib.lines.Line2D
 hl=[L2([],[],marker='o',ls='',color=CC,ms=5),L2([],[],marker='o',ls='',color=CT,ms=5),L2([],[],marker='s',ls='',mfc='white',mec='#7f7f7f',ms=5),L2([],[],color='#7f9fbf',ls=':')]
-ll=['Mental disorders (main outcome), primary comparison','Mental disorders (main outcome), secondary comparison','Cerebro-cardiovascular disease (positive control for exposure)','April 2020: cap extended to small and medium-sized firms']
+ll=['Mental disorders, approved claims (primary analysis)','Mental disorders, approved claims (secondary analysis)','Cerebrovascular and cardiovascular diseases, approved claims','April 2020: limits extended to small and medium-sized firms']
 fig.legend(hl,ll,loc='lower center',ncol=2,frameon=False,fontsize=8.5)
-plt.tight_layout(w_pad=2,rect=(0,0.09,1,1)); plt.savefig('output/figures/Figure2.png',dpi=300); plt.close()
+plt.tight_layout(w_pad=2,rect=(0,0.09,1,1)); plt.savefig('output/figures/Figure2.png',dpi=600); plt.close()
+# ---------- Online Resource Fig. S1: recorded overtime in newly covered vs comparison industries ----------
+mk=pd.read_csv(D+'maikin_overtime_by_industry_fy.csv'); mk=mk[~mk.industry.isin(['調査産業計','医療福祉'])].copy()
+mk['late']=mk.industry.isin(['建設業','運輸業郵便業']).astype(int); mk['ly']=np.log(mk.overtime_index)
+fig,ax=plt.subplots(1,2,figsize=(9.6,3.9),sharey=True)
+for a,(yrs,ref,tr,cap,title) in zip(ax,[(range(2016,2024),[2016,2017,2018],0,2019,'a  Primary analysis: 6 early-coverage industries\n     vs construction & transport'),(range(2020,2026),[2021,2022,2023],1,2024,'b  Secondary analysis: construction & transport\n     vs 6 early-coverage industries')]):
+    q=mk[mk.fy.isin(yrs)]; gap=q.groupby(['fy','late']).ly.mean().unstack(); rel=(gap[tr]-gap[1-tr]); rel=100*(np.exp(rel-rel.loc[ref].mean())-1)
+    a.axvspan(cap-0.5,max(yrs)+0.5,color='#ececec',lw=0,zorder=0); a.axhline(0,color='k',lw=0.8)
+    a.plot(rel.index,rel.values,'o-',color=CC if tr==0 else CT,ms=5,lw=1.6)
+    a.text(cap-0.4,10,'after implementation',fontsize=7.5,color='#404040',va='top')
+    a.set_xticks(list(yrs)); a.set_xticklabels([f"'{str(y)[2:]}" for y in yrs]); a.set_xlabel('Fiscal year (April–March)'); a.set_ylim(-12,11)
+    a.set_title(title,loc='left',fontweight='bold',fontsize=9.5)
+ax[0].set_ylabel('Relative difference in recorded overtime, %\n(vs pre-implementation mean)')
+plt.tight_layout(); plt.savefig('output/figures/FigureS1_recorded_overtime.png',dpi=600); plt.close()
+
+# ---------- Online Resource Fig. S2: long pre-implementation period (approved claims, point estimates) ----------
+lp=pd.read_csv(O+'t27_es_long.csv')
+fig,a=plt.subplots(figsize=(7.2,3.6))
+a.axvspan(2018.5,2022.5,color='#e3ecf5',lw=0,zorder=0); a.axhline(1,color='k',lw=0.8)
+a.plot(lp.fy,lp.ratio,'o-',color=CC,ms=5,lw=1.6)
+a.plot([2015.6,2018.4],[0.72,0.72],color='#333333',lw=2.5,solid_capstyle='butt'); a.text(2017,0.74,'Reference: mean of FY2016–18 (= 1)',ha='center',va='bottom',fontsize=7.5,color='#333333')
+a.text(2020.5,1.66,'After the limits of\nApril 2019/2020',ha='center',va='top',fontsize=7.5,fontweight='bold',color='#404040')
+a.set_yscale('log'); a.set_ylim(0.68,1.75); a.set_yticks([0.7,1,1.4]); a.get_yaxis().set_major_formatter(matplotlib.ticker.ScalarFormatter()); a.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+a.set_xticks(list(lp.fy)); a.set_xticklabels([f"'{str(int(y))[2:]}" for y in lp.fy]); a.set_xlabel('Fiscal year (April–March)')
+a.set_ylabel('Rate ratio, 6 early-coverage industries vs\nconstruction & transport (reference = 1)')
+plt.tight_layout(); plt.savefig('output/figures/FigureS2_long_preperiod.png',dpi=600); plt.close()
+
 
 # ---------- Supplementary Figure S1 (prefecture scatter) ----------
 p=pd.read_csv(O+'t12_pref_panel.csv')
