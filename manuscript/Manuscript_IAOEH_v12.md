@@ -2,7 +2,7 @@
 
 **Hironori Uematsu**¹
 
-¹ Uematsu Occupational Physician's Office, Mestate LLC, Kyoto, Japan
+¹ Uematsu Occupational Physician Office, Mestate LLC, Kyoto, Japan
 
 **Corresponding author:** Hironori Uematsu, MD, PhD, MPH; e-mail: office@mestate.jp; ORCID: 0009-0006-9927-7473
 

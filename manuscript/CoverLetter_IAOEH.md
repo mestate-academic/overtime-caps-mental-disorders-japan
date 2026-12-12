@@ -18,5 +18,5 @@ Thank you for considering this manuscript.
 Yours sincerely,
 
 Hironori Uematsu, MD, PhD, MPH
-Uematsu Occupational Physician's Office, Mestate LLC, Kyoto, Japan
+Uematsu Occupational Physician Office, Mestate LLC, Kyoto, Japan
 office@mestate.jp
