@@ -4,7 +4,7 @@
 
 **Journal:** International Archives of Occupational and Environmental Health
 
-**Author:** Hironori Uematsu, Uematsu Occupational Physician's Office, Mestate LLC, Kyoto, Japan; office@mestate.jp
+**Author:** Hironori Uematsu, Uematsu Occupational Physician Office, Mestate LLC, Kyoto, Japan; office@mestate.jp
 
 **Table S1** Checks of the transcribed counts by industry against the published national totals
 
